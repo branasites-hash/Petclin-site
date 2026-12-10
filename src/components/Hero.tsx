@@ -1,9 +1,16 @@
+import { useEffect, useState } from 'react';
 import { MapPin, Phone, Star, Clock } from 'lucide-react';
 import { company } from '@/constants';
 import { scrollToId } from '@/lib/scrollTo';
 import WhatsAppButton from './WhatsAppButton';
 
 export default function Hero() {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    const timer = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(timer);
+  }, []);
   return (
     <section id="inicio" className="relative overflow-hidden bg-brand-800 pt-20 pb-20 lg:pt-28 lg:pb-28">
       {/* Background image overlay */}
@@ -28,12 +35,17 @@ export default function Hero() {
         {/* Text */}
         <div className="animate-fade-in-up text-center lg:text-left">
           {/* 24h badge */}
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-accent-500/15 px-4 py-2 text-sm font-semibold text-accent-300 ring-1 ring-accent-400/30 backdrop-blur">
+          <div
+            className={`mb-6 inline-flex items-center gap-2 rounded-full bg-accent-500/15 px-4 py-2 text-sm font-semibold text-accent-300 ring-1 ring-accent-400/30 backdrop-blur transition-all duration-500 ${mounted ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'}`}
+          >
             <Clock className="h-4 w-4" />
             <span>Atendimento 24 horas • Todos os dias</span>
           </div>
 
-          <h1 className="text-balance text-4xl font-extrabold leading-[1.1] text-white sm:text-5xl lg:text-5xl xl:text-6xl">
+          <h1
+            className={`text-balance text-4xl font-extrabold leading-[1.1] text-white transition-all duration-700 sm:text-5xl lg:text-5xl xl:text-6xl ${mounted ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'}`}
+            style={{ transitionDelay: '0.15s' }}
+          >
             Clínica veterinária
             <span className="mt-1 block bg-gradient-to-r from-accent-400 to-accent-500 bg-clip-text text-transparent">
               24 horas
@@ -43,11 +55,17 @@ export default function Hero() {
             </span>
           </h1>
 
-          <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-brand-100/80 sm:text-lg lg:mx-0">
+          <p
+            className={`mx-auto mt-6 max-w-xl text-base leading-relaxed text-brand-100/80 transition-all duration-700 sm:text-lg lg:mx-0 ${mounted ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'}`}
+            style={{ transitionDelay: '0.35s' }}
+          >
             Consultas, cirurgias, exames, vacinas, banho e tosa, pet shop, hotel pet e taxi pet — tudo em um só lugar para o seu pet.
           </p>
 
-          <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row lg:justify-start">
+          <div
+            className={`mt-8 flex flex-col items-center gap-3 transition-all duration-700 sm:flex-row lg:justify-start ${mounted ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'}`}
+            style={{ transitionDelay: '0.55s' }}
+          >
             <WhatsAppButton
               label="Falar com a PetClin"
               size="lg"
@@ -65,18 +83,34 @@ export default function Hero() {
 
           {/* Trust indicators */}
           <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-4 lg:justify-start">
-            <div className="flex items-center gap-2">
+            <div
+              className={`flex items-center gap-2 transition-all duration-500 ${mounted ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'}`}
+              style={{ transitionDelay: '0.9s' }}
+            >
               <div className="flex gap-0.5">
                 {[1, 2, 3, 4, 5].map((n) => (
-                  <Star key={n} className="h-4 w-4 fill-accent-400 text-accent-400" />
+                  <Star
+                    key={n}
+                    className={`h-4 w-4 fill-accent-400 text-accent-400 ${mounted ? 'animate-star-pop' : 'opacity-0'}`}
+                    style={mounted ? { animationDelay: `${0.9 + n * 0.13}s` } : undefined}
+                  />
                 ))}
               </div>
-              <span className="text-sm font-medium text-white/90">
+              <span
+                className={`text-sm font-medium text-white/90 transition-all duration-500 ${mounted ? 'translate-y-0 opacity-100' : 'translate-y-1.5 opacity-0'}`}
+                style={{ transitionDelay: '1.7s' }}
+              >
                 {company.googleRating} no Google
               </span>
             </div>
-            <div className="hidden h-5 w-px bg-white/20 sm:block" />
-            <span className="inline-flex items-center gap-1.5 text-sm text-white/70">
+            <div
+              className={`hidden h-5 w-px bg-white/20 transition-opacity duration-500 sm:block ${mounted ? 'opacity-100' : 'opacity-0'}`}
+              style={{ transitionDelay: '1.95s' }}
+            />
+            <span
+              className={`inline-flex items-center gap-1.5 text-sm text-white/70 transition-all duration-500 ${mounted ? 'translate-y-0 opacity-100' : 'translate-y-1.5 opacity-0'}`}
+              style={{ transitionDelay: '2.1s' }}
+            >
               <Phone className="h-4 w-4" /> {company.phone}
             </span>
           </div>
@@ -84,7 +118,9 @@ export default function Hero() {
 
         {/* Image */}
         <div className="relative animate-fade-in">
-          <div className="relative overflow-hidden rounded-4xl shadow-2xl ring-1 ring-white/10">
+          <div
+            className={`relative overflow-hidden rounded-4xl shadow-2xl ring-1 ring-white/10 transition-all duration-700 ${mounted ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'}`}
+          >
             <img
               src="https://images.pexels.com/photos/6235650/pexels-photo-6235650.jpeg?auto=compress&cs=tinysrgb&h=900&w=1200"
               alt="Veterinário examinando um cão com estetoscópio em clínica veterinária"
@@ -95,7 +131,12 @@ export default function Hero() {
           </div>
 
           {/* Floating rating badge */}
-          <div className="absolute -bottom-5 left-1/2 -translate-x-1/2 animate-float">
+          <div
+            className={`absolute -bottom-5 left-1/2 -translate-x-1/2 transition-all duration-700 ${mounted ? 'opacity-100' : 'opacity-0'}`}
+          >
+            <div
+              className={`animate-float transition-transform duration-700 ${mounted ? '' : 'translate-y-4'}`}
+            >
             <div className="flex items-center gap-3 rounded-2xl bg-white px-5 py-3.5 shadow-xl">
               <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-50">
                 <Star className="h-6 w-6 fill-accent-500 text-accent-500" />
@@ -105,6 +146,7 @@ export default function Hero() {
                 <p className="text-xs text-gray-500">no Google</p>
               </div>
             </div>
+          </div>
           </div>
         </div>
       </div>

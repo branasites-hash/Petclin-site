@@ -26,7 +26,7 @@ export default function Services() {
           {services.map((service, i) => (
             <div
               key={service.title}
-              className="group relative overflow-hidden rounded-3xl bg-white shadow-card ring-1 ring-gray-100/80 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card-hover"
+              className="group relative overflow-hidden rounded-3xl bg-white shadow-card ring-1 ring-gray-100/80 transition-all duration-300 hover:-translate-y-2 hover:shadow-card-hover hover:ring-brand-100"
               style={{ transitionDelay: `${i * 0.05}s` }}
             >
               {/* Image */}
@@ -34,11 +34,11 @@ export default function Services() {
                 <img
                   src={service.image}
                   alt={service.title}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
-                <div className="absolute bottom-3 left-3 flex h-10 w-10 items-center justify-center rounded-xl bg-white/95 text-brand-600 shadow-md backdrop-blur">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent transition-opacity duration-300 group-hover:opacity-90" />
+                <div className="absolute bottom-3 left-3 flex h-10 w-10 items-center justify-center rounded-xl bg-white/95 text-brand-600 shadow-md backdrop-blur transition-transform duration-300 group-hover:scale-110">
                   <service.icon className="h-5 w-5" strokeWidth={1.75} />
                 </div>
               </div>
@@ -51,7 +51,7 @@ export default function Services() {
                   href={buildWhatsAppUrl(`Olá! Gostaria de saber mais sobre ${service.title.toLowerCase()} na PetClin.`)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-600 transition-colors hover:text-brand-700"
+                  className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-600 transition-all duration-200 hover:gap-2 hover:text-brand-700"
                 >
                   Saber mais
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

@@ -27,24 +27,34 @@ export default function Contact() {
         </p>
 
         <div className="mt-10 flex flex-col items-center gap-6">
-          <WhatsAppButton
-            label="Falar com a PetClin pelo WhatsApp"
-            size="lg"
-            className="px-10 py-4 text-base"
-            message="Olá! Encontrei a PetClin pelo site e gostaria de entrar em contato."
-          />
+          <div
+            className={`transition-all duration-700 ${isVisible ? 'translate-y-0 scale-100 opacity-100' : 'translate-y-4 scale-95 opacity-0'}`}
+            style={{ transitionDelay: isVisible ? '0.2s' : '0s' }}
+          >
+            <WhatsAppButton
+              label="Falar com a PetClin pelo WhatsApp"
+              size="lg"
+              className="px-10 py-4 text-base"
+              message="Olá! Encontrei a PetClin pelo site e gostaria de entrar em contato."
+              pulse
+            />
+          </div>
 
           <a
             href={company.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-lg font-semibold text-white transition-colors hover:text-accent-300"
+            className={`inline-flex items-center gap-2 text-lg font-semibold text-white transition-all duration-500 hover:text-accent-300 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'}`}
+            style={{ transitionDelay: isVisible ? '0.45s' : '0s' }}
           >
             <Phone className="h-5 w-5" />
             {company.phone}
           </a>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+          <div
+            className={`flex flex-wrap items-center justify-center gap-4 pt-2 transition-all duration-500 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'}`}
+            style={{ transitionDelay: isVisible ? '0.65s' : '0s' }}
+          >
             <a
               href={company.instagramUrl}
               target="_blank"

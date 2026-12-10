@@ -61,6 +61,33 @@
     @apply pc-btn bg-whatsapp text-white shadow-lg shadow-whatsapp/25 hover:bg-whatsapp-dark hover:shadow-glow-brand;
   }
 
+  .pc-cta-pulse {
+    position: relative;
+  }
+
+  .pc-cta-pulse::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    background: rgb(37 211 102 / 0.4);
+    animation: ctaPulse 2.6s ease-out infinite;
+    z-index: -1;
+  }
+
+  @keyframes ctaPulse {
+    0% { transform: scale(1); opacity: 0.7; }
+    70% { transform: scale(1.12); opacity: 0; }
+    100% { transform: scale(1.12); opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pc-cta-pulse::before {
+      animation: none;
+      opacity: 0;
+    }
+  }
+
   .pc-btn-outline {
     @apply pc-btn border-2 border-brand-200 bg-white text-brand-700 hover:border-brand-300 hover:bg-brand-50;
   }
@@ -93,4 +120,24 @@
   .reveal-delay-1 { transition-delay: 0.1s; }
   .reveal-delay-2 { transition-delay: 0.2s; }
   .reveal-delay-3 { transition-delay: 0.3s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+    .animate-fade-in-up,
+    .animate-fade-in,
+    .animate-float,
+    .animate-float-slow,
+    .animate-star-pop {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
 }

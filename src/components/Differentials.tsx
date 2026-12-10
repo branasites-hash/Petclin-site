@@ -24,10 +24,10 @@ export default function Differentials() {
           {differentials.map((item, i) => (
             <div
               key={item.title}
-              className={`pc-card pc-card-hover group p-8 text-center reveal ${isVisible ? 'is-visible' : ''}`}
+              className={`pc-card pc-card-hover group p-8 text-center ${isVisible ? 'is-visible' : ''}`}
               style={{ transitionDelay: `${i * 0.1}s` }}
             >
-              <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-50 text-brand-600 transition-all duration-300 group-hover:scale-110 group-hover:bg-brand-600 group-hover:text-white">
+              <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-50 text-brand-600 transition-all duration-300 group-hover:scale-110 group-hover:rotate-3 group-hover:bg-brand-600 group-hover:text-white">
                 <item.icon className="h-8 w-8" strokeWidth={1.75} />
               </div>
               <h3 className="mb-3 text-lg font-bold text-gray-900">{item.title}</h3>

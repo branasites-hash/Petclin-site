@@ -58,6 +58,7 @@ export default {
         'fade-in': 'fadeIn 0.6s ease-out forwards',
         'float': 'float 4s ease-in-out infinite',
         'float-slow': 'float 6s ease-in-out infinite',
+        'star-pop': 'starPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards',
       },
       keyframes: {
         fadeInUp: {
@@ -71,6 +72,12 @@ export default {
         float: {
           '0%, 100%': { transform: 'translateY(0)' },
           '50%': { transform: 'translateY(-10px)' },
+        },
+        starPop: {
+          '0%': { opacity: '0', transform: 'translateY(12px) scale(0.3)' },
+          '60%': { opacity: '1', transform: 'translateY(-5px) scale(1.18)' },
+          '80%': { transform: 'translateY(2px) scale(0.95)' },
+          '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
         },
       },
     },
