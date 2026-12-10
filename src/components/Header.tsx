@@ -57,7 +57,7 @@ export default function Header() {
               key={link.sectionId}
               type="button"
               onClick={() => scrollToId(link.sectionId)}
-              className={`rounded-full px-4 py-2 text-sm font-medium transition-all duration-200 ${
+              className={`rounded-full px-4 py-2 text-sm font-medium transition-all duration-200 relative ${
                 isScrolled
                   ? 'text-gray-600 hover:bg-brand-50 hover:text-brand-700'
                   : 'text-white/80 hover:bg-white/10 hover:text-white'

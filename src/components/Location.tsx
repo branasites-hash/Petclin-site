@@ -141,13 +141,19 @@ export default function Location() {
           </div>
 
           <div className="grid gap-5 lg:grid-cols-3">
-            {orderedBranches.map((branch) => (
+            {orderedBranches.map((branch, i) => (
               <BranchCard
                 key={branch.id}
                 branch={branch}
                 distanceInMeters={distanceByBranchId.get(branch.id)}
                 isNearest={branch.id === nearestBranchId && distanceByBranchId.has(branch.id)}
                 onSelect={selectBranch}
+                revealClassName={
+                  isVisible
+                    ? 'translate-y-0 opacity-100'
+                    : 'translate-y-8 opacity-0'
+                }
+                revealDelay={isVisible ? `${i * 0.1}s` : '0s'}
               />
             ))}
           </div>

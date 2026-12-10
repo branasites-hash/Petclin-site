@@ -52,7 +52,7 @@ export default function Footer() {
             <ul className="space-y-2.5 text-sm">
               {navLinks.map((link) => (
                 <li key={link.sectionId}>
-                  <button type="button" onClick={() => scrollToId(link.sectionId)} className="text-left transition-colors hover:text-brand-400">
+                  <button type="button" onClick={() => scrollToId(link.sectionId)} className="link-underline text-left transition-colors hover:text-brand-400">
                     {link.label}
                   </button>
                 </li>

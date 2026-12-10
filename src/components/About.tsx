@@ -27,7 +27,7 @@ export default function About() {
               <img
                 src="https://images.pexels.com/photos/6234612/pexels-photo-6234612.jpeg?auto=compress&cs=tinysrgb&h=800&w=1100"
                 alt="Equipe veterinária cuidando de um cão"
-                className="h-[320px] w-full object-cover sm:h-[440px]"
+                className={`img-reveal h-[320px] w-full object-cover sm:h-[440px] ${isVisible ? 'is-visible' : ''}`}
                 loading="lazy"
               />
             </div>

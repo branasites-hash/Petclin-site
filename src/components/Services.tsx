@@ -26,8 +26,8 @@ export default function Services() {
           {services.map((service, i) => (
             <div
               key={service.title}
-              className="group relative overflow-hidden rounded-3xl bg-white shadow-card ring-1 ring-gray-100/80 transition-all duration-300 hover:-translate-y-2 hover:shadow-card-hover hover:ring-brand-100"
-              style={{ transitionDelay: `${i * 0.05}s` }}
+              className={`group relative overflow-hidden rounded-3xl bg-white shadow-card ring-1 ring-gray-100/80 transition-all duration-500 hover:-translate-y-2 hover:shadow-card-hover hover:ring-brand-100 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}
+              style={{ transitionDelay: isVisible ? `${i * 0.08}s` : '0s' }}
             >
               {/* Image */}
               <div className="relative h-40 overflow-hidden">
@@ -38,7 +38,7 @@ export default function Services() {
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent transition-opacity duration-300 group-hover:opacity-90" />
-                <div className="absolute bottom-3 left-3 flex h-10 w-10 items-center justify-center rounded-xl bg-white/95 text-brand-600 shadow-md backdrop-blur transition-transform duration-300 group-hover:scale-110">
+                <div className="absolute bottom-3 left-3 flex h-10 w-10 items-center justify-center rounded-xl bg-white/95 text-brand-600 shadow-md backdrop-blur transition-all duration-300 group-hover:scale-110 group-hover:rotate-3">
                   <service.icon className="h-5 w-5" strokeWidth={1.75} />
                 </div>
               </div>

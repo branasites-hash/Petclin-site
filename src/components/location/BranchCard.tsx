@@ -7,6 +7,8 @@ interface BranchCardProps {
   distanceInMeters?: number;
   isNearest: boolean;
   onSelect: (branch: Branch) => void;
+  revealClassName?: string;
+  revealDelay?: string;
 }
 
 export default function BranchCard({
@@ -14,12 +16,15 @@ export default function BranchCard({
   distanceInMeters,
   isNearest,
   onSelect,
+  revealClassName = '',
+  revealDelay = '0s',
 }: BranchCardProps) {
   return (
     <article
-      className={`group relative flex h-full flex-col rounded-3xl border bg-white p-6 shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-card-hover ${
+      style={{ transitionDelay: revealDelay }}
+      className={`group relative flex h-full flex-col rounded-3xl border bg-white p-6 shadow-card transition-all duration-700 hover:-translate-y-1 hover:shadow-card-hover ${
         isNearest ? 'border-brand-300 ring-2 ring-brand-100' : 'border-gray-100'
-      }`}
+      } ${revealClassName}`}
     >
       {isNearest && (
         <div className="absolute -top-3 left-5 inline-flex items-center gap-1.5 rounded-full bg-brand-600 px-3 py-1.5 text-xs font-bold text-white shadow-lg shadow-brand-600/20">
