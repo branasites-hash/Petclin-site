@@ -1,15 +1,21 @@
-import { useState, type FormEvent } from 'react';
+import { useState, useEffect, type FormEvent } from 'react';
 import { useNavigate, Navigate } from 'react-router-dom';
 import { Lock, Mail, Stethoscope, AlertCircle, Loader2 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 
 export default function AdminLogin() {
-  const { signIn, configured, session, loading: authLoading } = useAuth();
+  const { signIn, configured, session, isAdmin, adminChecking, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (session && !adminChecking && !isAdmin && !loading) {
+      setError('Esta conta não tem permissão de administrador.');
+    }
+  }, [session, adminChecking, isAdmin, loading]);
 
   if (authLoading) {
     return (
@@ -19,7 +25,7 @@ export default function AdminLogin() {
     );
   }
 
-  if (session) {
+  if (session && !adminChecking && isAdmin) {
     return <Navigate to="/admin" replace />;
   }
 
@@ -32,9 +38,10 @@ export default function AdminLogin() {
     if (signInError) {
       setError(signInError);
       setLoading(false);
-    } else {
-      navigate('/admin', { replace: true });
+      return;
     }
+
+    navigate('/admin', { replace: true });
   }
 
   if (!configured) {

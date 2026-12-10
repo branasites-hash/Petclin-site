@@ -19,8 +19,8 @@ export const branches: Branch[] = [
     whatsapp: '+55 68 99974-3482',
     whatsappUrl: 'https://wa.me/5568999743482',
     mapsUrl: 'https://maps.app.goo.gl/UA3QTPB5NY5sbxpy9',
-    latitude: null,
-    longitude: null,
+    latitude: -9.97076,
+    longitude: -67.82430,
   },
   {
     id: 'wanderley-dantas',
@@ -30,8 +30,8 @@ export const branches: Branch[] = [
     whatsapp: '+55 68 3224-9947',
     whatsappUrl: 'https://wa.me/556832249947',
     mapsUrl: 'https://maps.app.goo.gl/njGDdKs7jS6EhvUK8',
-    latitude: null,
-    longitude: null,
+    latitude: -9.93984,
+    longitude: -67.82465,
   },
   {
     id: 'jardim-europa',
@@ -41,7 +41,7 @@ export const branches: Branch[] = [
     whatsapp: '+55 68 99601-3333',
     whatsappUrl: 'https://wa.me/5568996013333',
     mapsUrl: 'https://maps.app.goo.gl/7jL634unTWaErBzC8',
-    latitude: null,
-    longitude: null,
+    latitude: -9.96970,
+    longitude: -67.85100,
   },
 ];

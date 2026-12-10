@@ -5,6 +5,8 @@ import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 interface AuthContextValue {
   session: Session | null;
   user: User | null;
+  isAdmin: boolean;
+  adminChecking: boolean;
   loading: boolean;
   configured: boolean;
   signIn: (email: string, password: string) => Promise<{ error: string | null }>;
@@ -15,6 +17,8 @@ const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [adminChecking, setAdminChecking] = useState(false);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -25,13 +29,30 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     let listener: { subscription: { unsubscribe: () => void } } | null = null;
 
+    async function refreshAdmin(userId: string | undefined) {
+      if (!userId) {
+        setIsAdmin(false);
+        return;
+      }
+      setAdminChecking(true);
+      const { data, error } = await supabase!
+        .from('admin_users')
+        .select('id')
+        .eq('id', userId)
+        .maybeSingle();
+      setIsAdmin(!error && data !== null);
+      setAdminChecking(false);
+    }
+
     supabase.auth
       .getSession()
       .then(({ data }) => {
         setSession(data.session);
+        return refreshAdmin(data.session?.user?.id);
       })
       .catch(() => {
         setSession(null);
+        setIsAdmin(false);
       })
       .finally(() => {
         setLoading(false);
@@ -39,6 +60,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     listener = supabase.auth.onAuthStateChange((_event, newSession) => {
       setSession(newSession);
+      void refreshAdmin(newSession?.user?.id);
     }).data;
 
     return () => {
@@ -65,6 +87,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       value={{
         session,
         user: session?.user ?? null,
+        isAdmin,
+        adminChecking,
         loading,
         configured: isSupabaseConfigured,
         signIn,
